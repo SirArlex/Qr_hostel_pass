@@ -1,0 +1,55 @@
+<%- include('partials/header'); -%>
+
+    <form>
+        <h2> generate qr code</h2>
+        <label for="name">Name:</label>
+        <input type="text " name = 'name' required/>
+        <label for="matno">Matno:</label>
+        <input type="text" name="matno" required/>
+        <div class="matno error"></div>
+        <label for="image">Select an image</label>
+        <input type="file" id='img' name="image" >
+        <button>generateQr</button>
+    </form> 
+
+    <%- include('partials/footer'); -%>
+
+
+    <script>
+       
+        const form = document.querySelector('form')
+        const image = document.getElementById('img')
+
+       
+        form.addEventListener('submit', async(e) =>{
+             e.preventDefault();  
+
+             if (image.files.length > 0) {
+                 console.log('worked')
+             }else{
+                 console.log('not working')
+             }
+           // get the values
+
+            const name = form.name.value;
+            const matno = form.matno.value
+            //const imageBuffer = file.buffer.toString('base64');
+            //console.log(image)
+            
+          
+            try {
+                
+                const res = await fetch('/generateQr', {
+                    method: 'POST',
+                    body: JSON.stringify({ name , matno, image}),
+                    headers:{'Content-Type': 'application/json'}
+                });
+                await res.json()
+                location.assign('/')
+                alert('success, QrCode generated')
+            } catch (err) {
+                console.log(err)
+                
+            }
+        })
+    </script>

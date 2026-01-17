@@ -1,0 +1,66 @@
+<%- include('partials/header'); -%>
+
+</style>
+
+<form>
+
+  <h2>Login</h2>
+  <label for="matno">name</label>
+  <input type="text" name="name"  />
+  <div class="name error"></div>
+  <label for="matno">matno</label>
+  <input type="text" name="matno"  />
+  <button>login</button>
+</form>
+
+<main>
+  <div id="student-details">
+    <h2>Student Information</h2>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Mat NO:</strong> <span id="matno"></span></p>
+    <img id="image" src="" alt="Image">
+    <!-- Add more customer details fields here -->
+</div>
+</main>
+
+<%- include('partials/footer'); -%>
+
+<script>
+  const form = document.querySelector('form');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // reset errors
+
+    // get values
+    const name = form.name.value;
+    const matno = form.matno.value;
+
+    try {
+      const res = await fetch('/scan', { 
+        method: 'POST', 
+        body: JSON.stringify({ name, matno }),
+        headers: {'Content-Type': 'application/json'}
+      });
+      const data = await res.json();
+      const student = data.student
+            const studentName = document.getElementById('name');
+            const studentMatno = document.getElementById('matno');
+            const studentDetails = document.getElementById('student-details');
+      studentName.textContent = student.name;
+      studentMatno.textContent = student.matricNo;
+
+       // Assuming you have the Base64 image data available on the frontend
+       const base64ImageData = `data:image/jpeg;base64,${student.image}`;
+        // Set the src attribute of the img element with the Base64 data URI
+        const imgElement = document.getElementById('image');
+        imgElement.src = base64ImageData;
+
+        studentDetails.style.display = 'block';
+    }
+    catch (err) {
+      console.log(err);
+    }
+  });
+</script>
